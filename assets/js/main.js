@@ -76,6 +76,9 @@
       "Coco râpé": null
     }
   };
+  // Viandes halal : le logo halal s'ajoute à la fin de chaque recette qui en contient
+  // (mots en minuscules, tels qu'ils sont écrits dans les recettes de la carte).
+  var VIANDES_HALAL = ["viande hachée", "poulet", "merguez"];
   var STORE_KEY = "pizzaworld-commande";
   var CLIENT_KEY = "pizzaworld-client";   // coordonnées et dernière commande, si le client a coché « Mémoriser »
 
@@ -454,6 +457,21 @@
     var holder = el.closest("[data-kind]");
     return holder ? holder.getAttribute("data-kind") : "autre";
   }
+
+  // Logo halal à la fin des recettes qui contiennent une des VIANDES_HALAL
+  doc.querySelectorAll(".food-desc").forEach(function (desc) {
+    var text = desc.textContent.toLowerCase();
+    if (!VIANDES_HALAL.some(function (v) { return text.indexOf(v) !== -1; })) return;
+    var mark = doc.createElement("img");
+    mark.className = "halal-mark";
+    mark.src = "assets/img/halal.svg";
+    mark.width = 22;
+    mark.height = 22;
+    mark.alt = "halal";
+    mark.title = "Viande hachée, poulet et merguez halal";
+    desc.appendChild(doc.createTextNode(" "));
+    desc.appendChild(mark);
+  });
 
   doc.querySelectorAll(".food-card").forEach(function (card) {
     var foot = card.querySelector(".food-foot");
