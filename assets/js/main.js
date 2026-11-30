@@ -79,6 +79,8 @@
   // Viandes halal : le logo halal s'ajoute à la fin de chaque recette qui en contient
   // (mots en minuscules, tels qu'ils sont écrits dans les recettes de la carte).
   var VIANDES_HALAL = ["viande hachée", "poulet", "merguez"];
+  // Recettes sans logo halal : elles contiennent aussi une viande non halal (nom exact de la carte)
+  var SANS_LOGO_HALAL = ["Big One"];
   var STORE_KEY = "pizzaworld-commande";
   var CLIENT_KEY = "pizzaworld-client";   // coordonnées et dernière commande, si le client a coché « Mémoriser »
 
@@ -458,8 +460,10 @@
     return holder ? holder.getAttribute("data-kind") : "autre";
   }
 
-  // Logo halal à la fin des recettes qui contiennent une des VIANDES_HALAL
+  // Logo halal à la fin des recettes qui contiennent une des VIANDES_HALAL (sauf SANS_LOGO_HALAL)
   doc.querySelectorAll(".food-desc").forEach(function (desc) {
+    var card = desc.closest(".food-card");
+    if (card && SANS_LOGO_HALAL.indexOf(textOf(card.querySelector(".food-title h3"))) !== -1) return;
     var text = desc.textContent.toLowerCase();
     if (!VIANDES_HALAL.some(function (v) { return text.indexOf(v) !== -1; })) return;
     var mark = doc.createElement("img");
