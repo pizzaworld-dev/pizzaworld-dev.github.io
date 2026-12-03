@@ -167,7 +167,7 @@
 
     <div class="light">
 
-      <!-- Options valables sur toutes les pizzas -->
+      <!-- Promos du moment et étapes de la commande -->
       <div class="wrap options-wrap">
         <!-- Promos du moment : remplies automatiquement à partir de assets/js/promos.js -->
         <aside class="promo-strip" data-promos-strip aria-label="Promotions du moment" hidden></aside>
@@ -179,17 +179,6 @@
             <li><span class="step-num">3</span><p><strong>Envoyez-la sur WhatsApp</strong> : le message est prêt, nous vous confirmons le délai.</p></li>
           </ol>
         </section>
-        <section class="options" aria-label="À votre goût, sur toutes les pizzas">
-          <div class="option"><h3>Pâte épaisse</h3><p>En supplément&nbsp;: 2,00&nbsp;€ sur chaque pizza.</p></div>
-          <div class="option"><h3>Base blanche</h3><p>Crème à la place de la sauce tomate, sur demande.</p></div>
-          <div class="option"><h3>Cuisson</h3><p>Dorée ou pas trop cuite&nbsp;: dites-nous comment vous l’aimez.</p></div>
-          <div class="option"><h3>Ingrédients</h3><p>Tout changement d’ingrédient entraîne un supplément. Allergies&nbsp;: voir le <a href="#allergenes">tableau des allergènes</a>.</p></div>
-        </section>
-        <!-- Liste remplie automatiquement à partir des SUPPLEMENTS de assets/js/main.js -->
-        <details class="supps-list" data-supplements-list hidden>
-          <summary><span class="supps-list-title">Suppléments sur les pizzas et bruschettas</span><span class="supps-list-meta" data-supplements-meta></span></summary>
-          <div class="supps-list-body"></div>
-        </details>
       </div>
 
       <!-- ===== Pizzas classiques ===== -->
@@ -761,6 +750,27 @@
             </div>
           </div>
           <p class="footnote legal-alcohol">L’abus d’alcool est dangereux pour la santé, à consommer avec modération. La vente d’alcool aux mineurs est interdite.</p>
+        </div>
+      </section>
+
+      <!-- ===== Options et suppléments (valables sur toutes les pizzas) ===== -->
+      <section class="menu-section" id="options" aria-labelledby="options-title">
+        <div class="wrap">
+          <div class="menu-head">
+            <div class="menu-head-text"><h2 class="heading-lg" id="options-title">À votre goût</h2></div>
+            <p class="menu-head-meta">Options et suppléments</p>
+          </div>
+          <div class="options">
+            <div class="option"><h3>Pâte épaisse</h3><p>En supplément&nbsp;: 2,00&nbsp;€ sur chaque pizza.</p></div>
+            <div class="option"><h3>Base blanche</h3><p>Crème à la place de la sauce tomate, sur demande.</p></div>
+            <div class="option"><h3>Cuisson</h3><p>Dorée ou pas trop cuite&nbsp;: dites-nous comment vous l’aimez.</p></div>
+            <div class="option"><h3>Ingrédients</h3><p>Tout changement d’ingrédient entraîne un supplément. Allergies&nbsp;: voir le <a href="#allergenes">tableau des allergènes</a>.</p></div>
+          </div>
+          <!-- Liste remplie automatiquement à partir des SUPPLEMENTS de assets/js/main.js -->
+          <details class="supps-list" data-supplements-list hidden>
+            <summary><span class="supps-list-title">Suppléments sur les pizzas et bruschettas</span><span class="supps-list-meta" data-supplements-meta></span></summary>
+            <div class="supps-list-body"></div>
+          </details>
         </div>
       </section>
 

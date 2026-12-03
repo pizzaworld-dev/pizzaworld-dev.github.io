@@ -20,6 +20,9 @@
      du, au   dates de début et de fin, ex. "01/11/2026" (facultatif) :
               la promo apparaît le premier jour et disparaît après le dernier.
               Laissez "" pour une promo sans date.
+     popup    true = la promo s'affiche aussi dans une petite fenêtre (pop-up)
+              quelques secondes après l'arrivée sur le site, une fois par visite.
+              Une seule promo à la fois : la première de la liste avec popup: true.
 
    Gardez les guillemets "…" autour des textes et la virgule après chaque }.
    ========================================================================== */
@@ -32,7 +35,8 @@ var PROMOS = [
     details: "",
     bandeau: "Le midi : 1 pizza achetée = 1 boisson offerte",
     du: "",
-    au: ""
+    au: "",
+    popup: false    // pop-up prête, gardée pour plus tard : mettez true pour l'afficher
   },
 
   // MODÈLE à copier. Il ne s'affiche pas (actif: false).
@@ -43,7 +47,8 @@ var PROMOS = [
     details: "Les conditions de l'offre.",
     bandeau: "",
     du: "",
-    au: ""
+    au: "",
+    popup: false
   },
 
 ];

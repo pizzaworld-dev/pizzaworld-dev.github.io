@@ -822,6 +822,50 @@ svg.icon { width: 16px; height: 16px; flex: none; }
 .promo-strip-title { font-size: 17px; font-weight: 600; line-height: 1.25; letter-spacing: 0.05em; text-transform: uppercase; color: var(--blue); }
 .promo-strip-when { font-size: 14px; line-height: 1.4; letter-spacing: 0.03em; }
 
+/* Pop-up de la promo (promos.js, popup: true) : en bas à gauche, une fois par visite */
+.promo-popup {
+  position: fixed; left: 24px; bottom: 24px; z-index: 48;
+  display: grid; justify-items: start; gap: 10px;
+  width: min(380px, calc(100vw - 48px));
+  padding: 22px 24px 24px;
+  background: var(--yellow);
+  color: var(--blue-deep);
+  border: 2px solid var(--blue-deep);
+  border-radius: var(--radius);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(24px);
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s linear 0.35s;
+}
+.promo-popup.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity 0.35s ease, transform 0.35s ease, visibility 0s; }
+.promo-popup-close {
+  position: absolute; top: 6px; right: 6px;
+  display: grid; place-items: center;
+  width: 40px; height: 40px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--blue-deep);
+  cursor: pointer;
+}
+.promo-popup-close svg { width: 16px; height: 16px; }
+.promo-popup-close:hover { color: var(--red); }
+.promo-popup-when { padding-right: 32px; font-size: 13px; font-weight: 500; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase; }
+.promo-popup-title { font-size: 26px; font-weight: 500; line-height: 1.1; letter-spacing: 0.04em; text-transform: uppercase; color: var(--blue); }
+.promo-popup-details { font-size: 15px; line-height: 1.45; }
+.promo-popup-cta { margin-top: 4px; }
+@media (max-width: 767px) {
+  /* Téléphone : bandeau au-dessus de la barre d'appel, sans cacher la page */
+  .promo-popup {
+    left: var(--gutter); right: var(--gutter); bottom: calc(80px + env(safe-area-inset-bottom));
+    width: auto;
+    gap: 8px;
+    padding: 16px 18px 18px;
+  }
+  .promo-popup-title { font-size: 21px; }
+  .promo-popup-cta { min-height: 44px; padding: 10px 18px; }
+}
+
 /* ---------- Qui sommes-nous ---------- */
 .about-grid {
   display: grid;

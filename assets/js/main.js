@@ -380,6 +380,51 @@
     if (doc.fonts && doc.fonts.ready) doc.fonts.ready.then(setTickerSpeed);
   }
 
+  // Pop-up : la première promo active avec « popup: true », sur l'accueil et la carte,
+  // quelques secondes après l'arrivée, une seule fois par visite
+  var POPUP_DELAI = 4000;                  // délai avant l'apparition, en millisecondes
+  var POPUP_KEY = "pizzaworld-popup-vue";
+  var popupPromo = promos.filter(function (p) { return p.popup === true || /^(true|oui)$/i.test(clean(p.popup)); })[0];
+  if (popupPromo && doc.querySelector("[data-promos], [data-promos-strip]") && !popupSeen()) {
+    window.setTimeout(function () { showPopup(0); }, POPUP_DELAI);
+  }
+  function popupSeen() {
+    try { return window.sessionStorage.getItem(POPUP_KEY) === "1"; } catch (e) { return false; }
+  }
+  function showPopup(tries) {
+    // Pas par-dessus le menu ou la commande ouverts : on réessaie un peu plus tard
+    if (doc.body.classList.contains("cart-open") || doc.body.classList.contains("nav-open")) {
+      if (tries < 10) window.setTimeout(function () { showPopup(tries + 1); }, 3000);
+      return;
+    }
+    try { window.sessionStorage.setItem(POPUP_KEY, "1"); } catch (e) { /* ignoré */ }
+    var p = popupPromo;
+    var box = doc.createElement("aside");
+    box.className = "promo-popup";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-labelledby", "promo-popup-title");
+    box.innerHTML =
+      '<button type="button" class="promo-popup-close" aria-label="Fermer">' +
+        '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button>' +
+      '<p class="promo-tag">Promo</p>' +
+      (clean(p.quand) ? '<p class="promo-popup-when">' + esc(keep(clean(p.quand))) + "</p>" : "") +
+      '<p class="promo-popup-title" id="promo-popup-title">' + esc(keep(clean(p.titre))) + "</p>" +
+      (clean(p.details) ? '<p class="promo-popup-details">' + esc(keep(clean(p.details))) + "</p>" : "") +
+      '<a class="btn btn-blue promo-popup-cta" href="carte.html#commander">Commander</a>';
+    doc.body.appendChild(box);
+    var close = function () {
+      box.classList.remove("is-open");
+      doc.removeEventListener("keydown", onKey);
+      window.setTimeout(function () { box.remove(); }, 400);
+    };
+    var onKey = function (e) { if (e.key === "Escape") close(); };
+    box.querySelector(".promo-popup-close").addEventListener("click", close);
+    box.querySelector(".promo-popup-cta").addEventListener("click", close);
+    doc.addEventListener("keydown", onKey);
+    void box.offsetWidth;                  // la fenêtre glisse depuis le bas
+    box.classList.add("is-open");
+  }
+
   /* ---------- Apparition au défilement ----------
      Seuls les éléments encore hors écran sont masqués : sans JavaScript,
      ou si le visiteur réduit les animations, tout reste visible. */
